@@ -1,0 +1,155 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarePlatform | Preview</title>
+<style>
+:root{--green:#126b5b;--dark:#173b34;--bg:#f4f7f6;--line:#e2eae7;--muted:#71817c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font:14px/1.5 Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:230px;background:#fff;border-right:1px solid var(--line);padding:25px 16px}
+.brand{font-size:21px;font-weight:700;margin:0 0 35px 10px;color:var(--green)}
+.brand span{display:block;font-size:11px;color:var(--muted);font-weight:400}
+nav button{display:block;width:100%;text-align:left;background:none;color:var(--dark);border:0;padding:12px;border-radius:7px;margin:4px 0;cursor:pointer}
+nav button.active,nav button:hover{background:#eaf4f1;color:var(--green)}
+main{flex:1;min-width:0;padding:28px 35px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+h1{font-size:25px;margin:0}
+.muted{color:var(--muted)}
+.demo{background:#fff5dc;color:#795b13;padding:11px 15px;border:1px solid #f0dfaa;border-radius:7px;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:15px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:9px;padding:18px}
+.card small{color:var(--muted)}
+.number{font-size:28px;font-weight:700;margin-top:8px}
+.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+h2{font-size:17px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#e7f4ed;color:#28754e;font-size:12px}
+.status.pending{background:#fff2dc;color:#966719}
+.activity{padding:12px 0;border-bottom:1px solid var(--line)}
+.activity:last-child{border:0}
+.search{padding:10px;border:1px solid var(--line);border-radius:6px;width:100%;max-width:300px;margin-bottom:15px}
+button{font:inherit}
+.page{display:none}.page.active{display:block}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}main{padding:20px}}
+@media(max-width:600px){.layout{display:block}aside{width:100%;padding:12px}.brand{margin:5px 8px 12px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto;margin:0 3px;padding:9px}main{padding:15px}.top{align-items:flex-start}.cards{gap:8px}.card{padding:12px}.number{font-size:23px}table{font-size:12px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="brand">CarePlatform<span>Patient care management</span></div>
+<nav>
+<button class="active" data-page="overview">Overview</button>
+<button data-page="patients">Patients</button>
+<button data-page="appointments">Appointments</button>
+<button data-page="team">Care team</button>
+<button data-page="reports">Reports</button>
+<button data-page="settings">Settings</button>
+</nav>
+</aside>
+<main>
+<div class="top">
+<div><h1 id="heading">Dashboard overview</h1><div class="muted">Care management workspace</div></div>
+<div class="muted">Administrator · Demo</div>
+</div>
+<div class="demo"><strong>DEMO PREVIEW</strong> — All displayed information is synthetic. No real patient data or backend operations are connected.</div>
+
+<section class="page active" id="overview">
+<div class="cards">
+<div class="card"><small>Total patients</small><div class="number">248</div><small>Demo figures</small></div>
+<div class="card"><small>Appointments today</small><div class="number">18</div><small>Across care teams</small></div>
+<div class="card"><small>Care team members</small><div class="number">24</div><small>Doctors and staff</small></div>
+<div class="card"><small>Pending reviews</small><div class="number">07</div><small>Require attention</small></div>
+</div>
+<div class="columns">
+<div class="panel">
+<h2>Recent patients</h2>
+<table><thead><tr><th>Patient</th><th>Patient ID</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Aarav Sharma</td><td>DEMO-001</td><td><span class="status">Active</span></td></tr>
+<tr><td>Meera Reddy</td><td>DEMO-002</td><td><span class="status">Active</span></td></tr>
+<tr><td>Rohan Kumar</td><td>DEMO-003</td><td><span class="status pending">Review</span></td></tr>
+<tr><td>Ananya Rao</td><td>DEMO-004</td><td><span class="status">Active</span></td></tr>
+</tbody></table>
+</div>
+<div class="panel">
+<h2>Today's activity</h2>
+<div class="activity"><strong>Appointments</strong><div class="muted">18 scheduled for today</div></div>
+<div class="activity"><strong>Patient reviews</strong><div class="muted">7 awaiting review</div></div>
+<div class="activity"><strong>Care team</strong><div class="muted">24 members listed</div></div>
+<div class="activity"><strong>System</strong><div class="muted">Preview environment</div></div>
+</div>
+</div>
+</section>
+
+<section class="page" id="patients">
+<div class="panel"><h2>Patient directory</h2>
+<input class="search" id="patientSearch" placeholder="Search demo patients...">
+<table><thead><tr><th>Name</th><th>Demo ID</th><th>Status</th></tr></thead>
+<tbody id="patientRows">
+<tr><td>Aarav Sharma</td><td>DEMO-001</td><td><span class="status">Active</span></td></tr>
+<tr><td>Meera Reddy</td><td>DEMO-002</td><td><span class="status">Active</span></td></tr>
+<tr><td>Rohan Kumar</td><td>DEMO-003</td><td><span class="status pending">Review</span></td></tr>
+<tr><td>Ananya Rao</td><td>DEMO-004</td><td><span class="status">Active</span></td></tr>
+<tr><td>Vikram Patel</td><td>DEMO-005</td><td><span class="status">Active</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="appointments">
+<div class="panel"><h2>Appointments</h2>
+<table><thead><tr><th>Time</th><th>Patient</th><th>Department</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>09:30 AM</td><td>Aarav Sharma</td><td>General care</td><td><span class="status">Scheduled</span></td></tr>
+<tr><td>10:30 AM</td><td>Meera Reddy</td><td>Cardiology</td><td><span class="status">Confirmed</span></td></tr>
+<tr><td>11:30 AM</td><td>Rohan Kumar</td><td>General care</td><td><span class="status pending">Pending</span></td></tr>
+<tr><td>02:00 PM</td><td>Ananya Rao</td><td>Follow-up</td><td><span class="status">Scheduled</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="team">
+<div class="panel"><h2>Care team</h2>
+<table><thead><tr><th>Name</th><th>Role</th><th>Department</th></tr></thead>
+<tbody>
+<tr><td>Dr. Kavya Menon</td><td>Doctor</td><td>General care</td></tr>
+<tr><td>Dr. Arjun Rao</td><td>Doctor</td><td>Cardiology</td></tr>
+<tr><td>Priya Nair</td><td>Nurse</td><td>Patient support</td></tr>
+<tr><td>Rahul Das</td><td>Administrator</td><td>Operations</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="reports"><div class="panel"><h2>Reports overview</h2>
+<div class="cards">
+<div class="card"><small>Patient registrations</small><div class="number">32</div><small>Demo monthly figure</small></div>
+<div class="card"><small>Completed appointments</small><div class="number">156</div><small>Demo monthly figure</small></div>
+</div>
+<p class="muted">Reporting charts and analytics will be connected to the actual application backend during functional integration.</p>
+</div></section>
+
+<section class="page" id="settings"><div class="panel"><h2>Workspace settings</h2>
+<p>CarePlatform V1</p><p class="muted">Visual preview environment. Authentication, database, integrations and administrative settings are not connected.</p>
+</div></section>
+
+</main></div>
+<script>
+const names={overview:'Dashboard overview',patients:'Patient directory',appointments:'Appointments',team:'Care team',reports:'Reports',settings:'Workspace settings'};
+document.querySelectorAll('nav button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById(button.dataset.page).classList.add('active');
+ document.getElementById('heading').textContent=names[button.dataset.page];
+}));
+document.getElementById('patientSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('#patientRows tr').forEach(row=>{
+  row.hidden=!row.textContent.toLowerCase().includes(q);
+ });
+});
+</script>
+</body>
+</html>
