@@ -10,7 +10,7 @@ const secret=()=>[...crypto.randomBytes(32)].map(b=>B32[b%32]).join('');
 function code(s,step){const bits=[...s].map(c=>B32.indexOf(c).toString(2).padStart(5,'0')).join(''),key=Buffer.from(bits.match(/.{8}/g).map(b=>parseInt(b,2))),msg=Buffer.alloc(8);msg.writeBigUInt64BE(BigInt(step));
  const h=crypto.createHmac('sha1',key).update(msg).digest(),o=h[19]&15;return String((h.readUInt32BE(o)&0x7fffffff)%1e6).padStart(6,'0')}
 module.exports=({q,one,run,cur})=>{
- const queue=(to,subject,body)=>enabled()&&to&&run('insert into outbox(key,recipient,subject,body) values(?,?,?,?)',crypto.randomUUID(),to,subject,body);
+ const queue=(to,subject,body)=>enabled()&&to&&run('insert into outbox(key,recipient,subject,body) values(?,?,?,?)',crypto.randomUUID(),to,subject,require('./vault').seal(body));
  // Claiming a row is a single update, so two runs cannot send the same message.
  async function deliver(){if(!enabled())return;const st=cur();
   run("update outbox set status='queued' where status='sending' and next_at<datetime('now','-10 minutes')");

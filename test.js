@@ -2,7 +2,7 @@
 const {spawn}=require('child_process'),http=require('http'),assert=require('assert');
 const stub=http.createServer(async(q,r)=>{let s='';for await(const c of q)s+=c;const b=JSON.parse(s),m=b.messages.at(-1).content;
  r.end(JSON.stringify(b.tools&&typeof m==='string'&&m.includes('suggest')?{stop_reason:'tool_use',content:[{type:'tool_use',id:'1',name:'suggest_to_care_team',input:{suggestion:'review diet'}}]}:{content:[{type:'text',text:b.system.includes('zebrafood')?'found':'stub'}]}))}).listen(3998,async()=>{
- const s=spawn('node',['server.js'],{cwd:__dirname,env:{...process.env,DB:':memory:',PORT:3999,ADMIN_EMAIL:'a@x.test',ADMIN_PASSWORD:'test-password-1',ANTHROPIC_API_KEY:'test',AI_URL:'http://127.0.0.1:3998'}});
+ const s=spawn('node',['server.js'],{cwd:__dirname,env:{...process.env,DATA_KEY:'ab'.repeat(32),REQUIRE_MFA:'0',DB:':memory:',PORT:3999,ADMIN_EMAIL:'a@x.test',ADMIN_PASSWORD:'test-password-1',ANTHROPIC_API_KEY:'test',AI_URL:'http://127.0.0.1:3998'}});
  const client=async(email,org)=>{let cookie='';const c=async(p,b,want=200)=>{const r=await fetch('http://127.0.0.1:3999/api/'+p,{method:b?'POST':'GET',headers:{cookie,'content-type':'application/json'},body:b&&JSON.stringify(b)});const d=await r.json();assert.equal(r.status,want,p+' '+d.error);cookie=r.headers.get('set-cookie')?.split(';')[0]||cookie;return d};await c('login',{org,email,password:'test-password-1'});return c};
  const who=(name,email,x)=>({name,email,password:'test-password-1',...x});
  try{await new Promise(r=>setTimeout(r,800));
@@ -14,7 +14,7 @@ const stub=http.createServer(async(q,r)=>{let s='';for await(const c of q)s+=c;c
   for(const status of ['testing','published'])await admin(`agents/${ag}/status`,{status});
   await doc(`patients/${id}/assign`,{kind:'agent',ref_id:ag});
   const pt=await client('p@x.test'),view=await pt('patients/'+id);assert(view.modules.length&&view.agents.length);
-  await pt(`patients/${id}/chat/${ag}`,{message:'hello'},403);await pt(`patients/${id}/consent`,{granted:true});await pt(`patients/${id}/chat/${ag}`,{message:'hello'});assert.equal((await doc('patients/'+id)).messages.length,2);
+  await pt(`patients/${id}/chat/${ag}`,{message:'hello'},403);await pt(`patients/${id}/consent`,{granted:true,version:1});await pt(`patients/${id}/chat/${ag}`,{message:'hello'});assert.equal((await doc('patients/'+id)).messages.length,2);
   await (await client('o@x.test'))('patients/'+id,null,404);await admin('patients/'+id,null,404);await pt('users',null,403);
   await admin('users',who('Nurse','n@x.test',{roles:['care_team']}));const nurse=await client('n@x.test');await nurse('patients/'+id,null,404);
   const [n]=await admin('care-team');await admin(`patients/${id}/care`,{care_id:n.id});await nurse('patients/'+id);
